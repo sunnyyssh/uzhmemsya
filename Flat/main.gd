@@ -493,7 +493,7 @@ func _input(e):
 			m.lamp=not m.lamp
 			sync()
 			store_progress()
-			say("Настольная лампа включена" if m.lamp else "Настольная лампа выключена","С лампой уютнее, но рядом с подушкой она мешает уснуть.",2.2)
+			say("Настольная лампа включена" if m.lamp else "Настольная лампа выключена","",2.2)
 			return
 		if postcard:
 			if k in [KEY_ENTER,KEY_SPACE,KEY_ESCAPE,KEY_TAB,KEY_KP_ENTER]:
@@ -529,7 +529,7 @@ func _input(e):
 			restore_actions()
 			store_progress()
 			sync()
-			say(["Барсик завёл будильник на четыре утра.","Барсика продуло у окна." if m.month==2 else "Барсик греется над батареей.","Барсик ответил в рабочий чат."][m.cat],"Изменились условия сна и отдыха.")
+			say(["Барсик завёл будильник на четыре утра.","Барсика продуло у окна." if m.month==2 else "Барсик греется над батареей.","Барсик ответил в рабочий чат."][m.cat])
 		if k==KEY_F and sel<0:
 			var id=pick(get_viewport().get_visible_rect().size*0.5 if first else get_viewport().get_mouse_position())
 			if id>=0:use_item(id)

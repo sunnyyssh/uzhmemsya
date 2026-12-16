@@ -11,7 +11,6 @@ const BAD=Color("ff9580")
 const INK=Color("142026")
 const PANEL=Color("10181ff2")
 const LINE=Color("ffffff24")
-const STATS=[Color("afd2ed"),Color("e9b582"),Color("a7c7b2")]
 const NAMES=["Кровать","Стол","Кухня","Холодильник","Барсик"]
 const DAY=["Лечь спать","Поработать","Разогреть ужин","Достать еду"]
 const GUIDE=[
@@ -497,21 +496,10 @@ func paint():
 		rect(Rect2((w-length)/2,21,length,36),PANEL)
 		text(notice,(w-length)/2+12,29,15,AMBER,length-24,HORIZONTAL_ALIGNMENT_CENTER)
 	rect(dock,PANEL,13)
-	var scores=m.scores()
-	for i in 3:
-		var y=h-117+i*30
-		var c=STATS[i] if scores[i]>=m.minimum(i) else BAD
-		text(m.VARIABLES[i],36,y,14,PAPER)
-		text(str(scores[i]),129,y,14,c)
-		rect(Rect2(163,y+7,105,6),Color("475059"),3)
-		rect(Rect2(163,y+7,maxf(0,1.05*scores[i]),6),c,3)
-		var minimum=163+m.minimum(i)*1.05
-		screen.draw_line(Vector2(minimum,y+4),Vector2(minimum,y+16),PAPER,1.3)
-	screen.draw_line(Vector2(289,h-116),Vector2(289,h-39),LINE,1.4)
-	var space=w-(350 if game.first or game.transitioning else 639)
-	text(title,313,h-123,21,MINT if positive else PAPER,space)
-	text(detail,313,h-87,16,AMBER,space)
-	text(context,313,h-53,14,MUTED,space)
+	var space=w-(73 if game.first or game.transitioning else 362)
+	text(title,36,h-123,21,MINT if positive else PAPER,space)
+	text(detail,36,h-87,16,AMBER,space)
+	text(context,36,h-53,14,MUTED,space)
 	if hint_box.has_area():
 		rect(hint_box,Color("112637f7"),12)
 		var x=hint_box.position.x+16

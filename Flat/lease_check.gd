@@ -262,6 +262,16 @@ func modern_game(g):
 	m.plan[3].z=-PI/2
 	g.sync()
 	assert(g.issue=="")
+	# A usable layout stays playable in the dark and with the cat on the bed.
+	g.act("lamp")
+	assert(not m.lamp and g.issue=="")
+	g.act("pet")
+	assert(m.cat==2 and g.issue=="Барсик занял ноутбук.")
+	g.act("pet")
+	assert(m.cat==3 and g.issue=="")
+	g.act("pet")
+	assert(m.cat==0 and g.issue=="")
+	print("PASS: lighting and cat on bed allowed, occupied laptop blocks work")
 	g.store_progress()
 	var slot=g.active_slot
 	var copy=load("res://lease.tscn").instantiate()

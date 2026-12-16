@@ -351,14 +351,6 @@ func conflicts()->Dictionary:
 				bad[i]=NAMES[j]
 				bad[j]=NAMES[i]
 	return bad
-func scores()->Array:
-	var s=super.scores()
-	var light=plan[10].y< -1.0 and plan[10].x<.7
-	var tea=level[8]>.3 and level[8]<1.6 and (base[8] in [1,2] or minf(plan[8].x+2,right()-plan[8].x)<.65)
-	s[1]+=5*int(tea)+6*int(light)+4*int(level[9]<1.55)+4*int(cat==3)-9*int(base[15]==3)-8*int(base[14]==12)
-	s[0]-=15*int(not tucked)
-	for i in 3:s[i]=clampi(s[i],0,100)
-	return s
 func evaluate(bad):
 	if not bad.is_empty():
 		var i=bad.keys()[0]
@@ -381,5 +373,4 @@ func evaluate(bad):
 	var path=access()
 	for i in 4:
 		if not path[i]:return "Нет прохода к "+["кровати","стулу","мойке","холодильнику"][i]+" · нужно %d см"%PASSAGE_CM
-	if scores().min()<30:return "Для жизни нужно по 30 на каждой шкале."
 	return ""

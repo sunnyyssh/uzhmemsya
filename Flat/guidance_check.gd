@@ -41,7 +41,7 @@ func test():
 	assert(objective.begins_with("Задание"))
 	click(g,box(g,KEY_H).get_center())
 	assert(g.hints and g.ui.hint_box.has_area() and g.ui.title==objective and m.snapshot()==initial)
-	assert(g.rows.size()==4 and g.ui.highlight_zone and g.ui.target==0)
+	assert(g.rows.size()==3 and g.ui.highlight_zone and g.ui.target==0)
 	assert(g.ui.marker_text=="Подушка" and g.ui.marker.has_area())
 	assert(g.ui.hint_body.contains("кровати"))
 	click(g,box(g,KEY_F1).get_center())

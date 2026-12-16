@@ -45,7 +45,6 @@ func parcel()->Vector3:
 	return Vector3(-1.51,1.66,0) if month==11 else Vector3(right()-0.30,1.56,0)
 
 const THEMES=["Не открыть холодильник","Новая перегородка","Из окна дует","Снова теснее","Протечка на кухне","Хозяйские коробки","Ещё один метр","Wi-Fi у двери","Белые ночи","Последние 9 м²","Одна розетка","Показ квартиры"]
-const VARIABLES=["Рассудок","Кайф","Сон"]
 const ACTIONS=["кровать","стол","кухню","холодильник"]
 const ZONES={
 	2:[0,0.92,1,"Подушка у входа"],
@@ -157,21 +156,6 @@ func use_rule(defer_paths:bool)->Dictionary:
 			return rule("path",title,false,message,"Оставь проход от входа до места "+side+". В самом узком месте нужно хотя бы %d см." % PASSAGE_CM,i)
 	return rule("use",title,true)
 
-func comfort_rule()->Dictionary:
-	var title="Все шкалы от %d" % minimum(0)
-	if month==8:title="Сон от 50, остальные от 30"
-	var values=scores()
-	for i in 3:
-		if values[i]>=minimum(i):continue
-		var why="%s   %d из %d" % [VARIABLES[i],values[i],minimum(i)]
-		if (i==0 and cat==2) or (i==2 and cat==0 and month!=2):
-			return rule("comfort",title,false,why,"Пересели Барсика на подоконник. Нажимай C, чтобы сменить место.",4,KEY_C)
-		if i==1 and not lamp and month!=8:
-			return rule("comfort",title,false,why,"Включи настольную лампу, чтобы стало уютнее.",1,KEY_L)
-		var hint=["Отодвинь стол от подушки.","Перенеси стол ближе к окну.","Отодвинь холодильник от подушки."][i]
-		return rule("comfort",title,false,why,hint,3 if i==2 else 1)
-	return rule("comfort",title,true)
-
 # The HUD and the month transition use the same rules. No path search on cursor motion.
 func checklist(held:bool=false,contacts:Dictionary=conflicts())->Array:
 	var place=placement_rule(contacts)
@@ -179,10 +163,8 @@ func checklist(held:bool=false,contacts:Dictionary=conflicts())->Array:
 	if not place.ok or rows.is_empty() or boxes():rows.push_front(place)
 	if place.ok:
 		rows.append(use_rule(held))
-		rows.append(comfort_rule())
 	else:
 		rows.append(rule("wait","Дверца, стул и проходы",false))
-		rows.append(rule("wait","Шкалы состояния",false))
 	return rows
 
 # Suggested swap for the tight June layout. Only hints use these coordinates.
@@ -218,18 +200,15 @@ func assignment()->Array:
 		var dist=(2.0-focus_point(z[0]).y*z[2])*100
 		var real="Сейчас %d см." % ceili(dist-0.0001)
 		var text="%s не дальше %d см %s. %s" % [point,limit,side,real]
-		if month==8:text="От подушки до окна — от 174 см. Свет выключен, сон от 50."
+		if month==8:text="От подушки до окна — от 174 см. Выключи лампу."
 		var title=z[3]
 		if month==2:title+=" и Барсик на кровати"
 		if month==10:title+=" и включённая лампа"
 		if month==5:title+=" и место для коробок"
 		return [title,text]
 	if month==0:return ["Открыть холодильник","Дверца должна открываться хотя бы на 76°. Сейчас %d°." % hinge_test()[0]]
-	if month==11:return ["Освободить место для коробок","Вся мебель в комнате, все три шкалы от 50."]
+	if month==11:return ["Освободить место для коробок","Умести мебель и оставь проходы свободными."]
 	return ["Уместить мебель на %d м²" % AREA[month],"Вся мебель должна поместиться в комнате без пересечений."]
-
-func minimum(i:int)->int:
-	return 50 if month==11 or (month==8 and i==2) else 30
 
 func to_room(p:Vector3,offset:Vector2)->Vector2:
 	return Vector2(p.x,p.y)+offset.rotated(-p.z)
@@ -403,21 +382,6 @@ func reason(i:int)->String:
 		if h!="":return "Стул не выдвигается. Мешает: "+h.to_lower()+"."
 	return ""
 
-func scores()->Array:
-	var pillow=to_room(plan[0],Vector2(0,-0.65))
-	var food=clearance(pillow,plan[3],DIM[3])
-	var job=clearance(pillow,plan[1],DIM[1])
-	var desk=to_room(plan[1],Vector2.ZERO)
-	var noise=clampf(1.0-food/2.0,0,1)
-	var daylight=clampf(1-desk.distance_to(Vector2(-0.36,-2.0))/2.4,0,1)
-	var lamp_dist=to_room(plan[1],Vector2(-0.326,-0.146)).distance_to(pillow)
-	var loss=2.0-right()
-	var sanity=84-32*clampf(1-job/1.1,0,1)-loss*8-34*int(cat==2)
-	var happiness=28+29*daylight+[20,8,12,14][cat]+15*int(lamp)-loss*5+6*int(month==8)
-	var sleep=93-45*noise-loss*10-22*int(cat==0)-int(lamp)*18*clampf(1-lamp_dist/1.8,0,1)
-	return [roundi(sanity),roundi(happiness),roundi(sleep)]
-
-# Only the explicit hint uses presets. The solver accepts any arrangement.
 func example():
 	var r=right()
 	plan=LEGACY.duplicate()

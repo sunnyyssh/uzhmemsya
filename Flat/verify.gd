@@ -64,9 +64,7 @@ func test():
 	assert(m.hinge_test()[0]==92)
 	assert(not scene.flat.swings.visible)
 	assert(not m.access().has(false))
-	for cat in 3:
-		m.cat=cat
-		print("Cat ",cat," ",m.scores())
+	m.cat=2
 	await play_day(scene)
 	await create_timer(2.8).timeout
 	assert(m.month==2 and not scene.finished)
@@ -113,8 +111,8 @@ func test():
 		assert(is_equal_approx(scene.flat.partition.position.x,m.right()+0.06))
 		assert(not m.access().has(false))
 		for i in 4:assert(m.reason(i).is_empty())
-		for i in 3:assert(m.scores()[i]>=m.minimum(i))
-		print("OK ",m.MONTHS[j]," ",m.AREA[j]," m2 ",m.scores()," ",m.hinge_test())
+		assert(m.next_rule(m.checklist()).ok)
+		print("OK ",m.MONTHS[j]," ",m.AREA[j]," m2 ",m.hinge_test())
 		scene.inspect_flat()
 		assert(scene.transitioning)
 		await create_timer(2.8).timeout
@@ -130,7 +128,7 @@ func test():
 		check_lighting(scene)
 		assert(m.goal()=="" and not scene.blocked() and not m.access().has(false))
 		for i in 4:assert(m.reason(i)=="")
-		for i in 3:assert(m.scores()[i]>=m.minimum(i))
+		assert(m.next_rule(m.checklist()).ok)
 	scene.queue_free()
 	await process_frame
 	print("PASS: 12 months, lighting, placement, actions, overlapping and legacy saves, finale")
