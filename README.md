@@ -20,6 +20,7 @@
 
 ## Материалы для защиты
 
+- [Вступительный ролик, 15 секунд](https://github.com/sunnyyssh/uzhmemsya/releases/download/v0.9.3/Uzhmemsya-intro.mp4)
 - [Презентация в PDF](docs/pitch.pdf)
 - [Скачать презентацию с анимацией](https://github.com/sunnyyssh/uzhmemsya/releases/download/v0.9.3/Uzhmemsya-2026-12-16.html). Открой файл в браузере, листай стрелками. F включает полноэкранный режим.
 - [Шпаргалка с речью, вопросами и сценарием демо](docs/notes.pdf)
